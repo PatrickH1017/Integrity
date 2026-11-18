@@ -25,7 +25,7 @@ ALLOWED_DATA: Dict[str, Dict[str, str]] = {
     "session_started": {"os_version": _STR, "display_count": _INT},
     "heartbeat": {},
     "process_seen": {"process_name": _STR, "pid": _INT},
-    "window_capture_excluded": {"process_name": _STR, "pid": _INT, "window_id": _INT, "mode": _STR},
+    "window_capture_excluded": {"process_name": _STR, "pid": _INT, "window_id": _INT, "mode": _STR, "already_open": _INT},
     "foreground_changed": {"process_name": _STR},
     "paste": {"process_name": _STR, "chars": _INT, "question": _STR},
     "answer_focus": {"question": _STR, "page": _STR, "level": _STR},

@@ -44,7 +44,8 @@ def test_hidden_window_is_reported_once_and_urgently():
     detector = make_detector(desktop)
     first = detector.poll()
     assert [d.type for d in first] == ["window_capture_excluded"]
-    assert first[0].data == {"process_name": "overlay.exe", "pid": 10, "window_id": 2, "mode": "exclude_from_capture"}
+    # Hidden at the very first look, so it was already open when monitoring began.
+    assert first[0].data == {"process_name": "overlay.exe", "pid": 10, "window_id": 2, "mode": "exclude_from_capture", "already_open": 1}
     assert first[0].urgent
     assert detector.poll() == []  # same window, still hidden: not reported again
 
@@ -69,7 +70,9 @@ def test_window_that_turns_hidden_later_is_caught():
     detector = make_detector(desktop)
     assert detector.poll() == []
     desktop.windows = [W(2, 10, winapi.WDA_EXCLUDEFROMCAPTURE)]
-    assert len(detector.poll()) == 1
+    later = detector.poll()
+    assert len(later) == 1
+    assert "already_open" not in later[0].data  # it appeared while we were watching, so it genuinely "opened"
 
 
 def test_recycled_window_handle_owned_by_another_process_is_a_new_report():

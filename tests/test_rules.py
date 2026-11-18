@@ -79,6 +79,27 @@ def test_hidden_window_alone_is_high_and_mentions_no_paste():
     assert "paste" not in flags[0].explanation
 
 
+def already_open_window(seconds=1, process="overlay.exe", pid=4412, window=1312):
+    """A hidden window the agent found at its very first look (the tool was started before monitoring)."""
+    return (seconds, "window_capture_excluded", {"process_name": process, "pid": pid, "window_id": window, "already_open": 1})
+
+
+def test_window_already_open_when_monitoring_began_is_not_called_opened():
+    flags = run(already_open_window())
+    assert types(flags) == ["hidden_window"]
+    assert flags[0].severity == "high"  # starting the tool first must not make it any less suspicious
+    assert flags[0].title == "A window hidden from screen sharing was already open when monitoring began"
+    assert "already had a window open when monitoring began" in flags[0].explanation
+    assert "opened a window" not in flags[0].explanation
+
+
+def test_paste_after_an_already_open_window_is_timed_from_monitoring_start():
+    flags = run(already_open_window(1), paste(19, 1294))
+    assert len(flags) == 1  # still one flag, the paste is folded in
+    assert flags[0].title.endswith("was already open when monitoring began, followed by a large paste")
+    assert "1,294 characters were pasted into Code.exe 18 seconds after monitoring began" in flags[0].explanation
+
+
 def test_hidden_window_from_allowed_app_is_ignored_case_insensitively():
     assert run(hidden(process="Zoom.exe")) == []
     assert run(hidden(process="ZOOM.EXE")) == []

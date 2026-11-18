@@ -25,7 +25,7 @@ pip install -r requirements-dev.txt
 | 4 | Overlay | `python tools/test_overlay.py` | A window that hides itself from screen capture |
 
 Then copy the sample answer in the overlay, press **Ctrl+V** in VS Code (or anywhere), and watch the dashboard:
-*"A window hidden from screen sharing opened, followed by a large paste"*. Click **End session** and the agent stops itself.
+*"A window hidden from screen sharing opened, followed by a large paste"*. Click **End session** and the agent stops itself. Showing this to someone? Follow the timed script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 
 Other things to try:
 
@@ -137,7 +137,7 @@ Risk: **High** if any High flag; **Medium** if 2+ Suspicious; **Low** if 1 Suspi
 
 ## Decisions I made that you may want to change
 
-1. **Python 3.10, not 3.12.** Only 3.10.5 is installed on this machine, so the code avoids 3.11+ features and runs on 3.12 too. Switch when you install it.
+1. **Built on Python 3.10, not 3.12.** Only 3.10.5 was installed when it was written, so the code avoids 3.11+ features. It has since also passed all 84 tests and the end-to-end check on Python 3.15.2 (source agent). The packaged `.exe` has only been built and tested on 3.10. Nothing in the code needs 3.12 specifically.
 2. **The agent only reports processes that match the signatures** (`process_seen`), instead of every new process. The plan says the agent compares against the signatures; this also keeps the full process list off the wire. The server re-checks every event.
 3. **Per-session invite token** (`X-Invite-Token`), as in the plan's schema, so an agent can only write to its own session. There is no reviewer login yet; the server binds to 127.0.0.1 only.
 4. **One flag per hidden-window process**, not per window (an overlay that opens three windows is one flag). A big paste *long after* a hidden window opened is not folded in; it gets its own *Large paste* flag.

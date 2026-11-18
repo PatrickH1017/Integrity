@@ -161,6 +161,11 @@ def _after(seconds: float) -> str:
     return "less than a second later" if seconds < 1 else f"{format_duration(seconds)} later"
 
 
+def _after_start(seconds: float) -> str:
+    return ("less than a second after monitoring began" if seconds < 1
+            else f"{format_duration(seconds)} after monitoring began")
+
+
 # --- Rule 1: hidden windows (+ the paste that follows) ------------------------
 
 @dataclass
@@ -205,24 +210,37 @@ def _hidden_window_flags(events: List[Event], config: RuleConfig) -> Tuple[List[
     for group in groups.values():
         first = group.windows[0]
         distinct_windows = len({w.data.get("window_id") for w in group.windows})
-        text = (
-            f"{group.process_name} (process {group.pid}) opened a window that is hidden from screen sharing "
-            "and screen recording, so an interviewer or a recording cannot see it. Invisible AI assistants "
-            "such as Cluely and Interview Coder work this way. A few legitimate apps (password managers, "
-            "for example) do too, so check whether this app was expected."
-        )
+        # The agent marks windows it found hidden at its very first look: the tool was started before
+        # monitoring, so saying "opened" would be wrong, and timings are measured from when monitoring began.
+        already_open = _int(first.data.get("already_open")) == 1
+        hidden_from = ("hidden from screen sharing and screen recording, so an interviewer or a recording "
+                       "cannot see it.")
+        advice = ("Invisible AI assistants such as Cluely and Interview Coder work this way. A few legitimate "
+                  "apps (password managers, for example) do too, so check whether this app was expected.")
+        if already_open:
+            title = "A window hidden from screen sharing was already open when monitoring began"
+            text = (f"{group.process_name} (process {group.pid}) already had a window open when monitoring "
+                    f"began that is {hidden_from} {advice}")
+            when = _after_start
+        else:
+            title = "A window hidden from screen sharing opened"
+            text = f"{group.process_name} (process {group.pid}) opened a window that is {hidden_from} {advice}"
+            when = _after
         if distinct_windows > 1:
-            text += f" It opened {distinct_windows} such windows."
-        title = "A window hidden from screen sharing opened"
+            text += f" It {'had' if already_open else 'opened'} {distinct_windows} such windows."
         if len(group.pastes) == 1:
             paste, delay = group.pastes[0]
-            text += (f" It was followed {_after(delay)} by a paste of {_int(paste.data.get('chars')):,} "
-                     f"characters into {_proc(paste)}.")
+            chars = f"{_int(paste.data.get('chars')):,}"
+            if already_open:
+                text += f" {chars} characters were pasted into {_proc(paste)} {when(delay)}."
+            else:
+                text += f" It was followed {when(delay)} by a paste of {chars} characters into {_proc(paste)}."
             title += ", followed by a large paste"
         elif group.pastes:
             parts = "; ".join(
-                f"{_int(p.data.get('chars')):,} characters into {_proc(p)} ({_after(d)})" for p, d in group.pastes)
-            text += f" It was followed by {len(group.pastes)} large pastes: {parts}."
+                f"{_int(p.data.get('chars')):,} characters into {_proc(p)} ({when(d)})" for p, d in group.pastes)
+            lead = f" {len(group.pastes)} large pastes followed" if already_open else f" It was followed by {len(group.pastes)} large pastes"
+            text += f"{lead}: {parts}."
             title += ", followed by large pastes"
         flags.append(Flag(
             key=f"hidden_window:{first.id}", occurred_at=first.occurred_at, flag_type="hidden_window",

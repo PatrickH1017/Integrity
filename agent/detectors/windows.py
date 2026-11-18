@@ -33,6 +33,7 @@ class HiddenWindowDetector:
         self._list_windows = list_windows
         self._process_name = process_name
         self._reported: Dict[int, int] = {}  # hwnd -> pid of windows already reported
+        self._first_poll = True
 
     def poll(self) -> List[Detection]:
         hidden = {w.hwnd: w for w in self._list_windows() if w.affinity != winapi.WDA_NONE}
@@ -47,16 +48,16 @@ class HiddenWindowDetector:
             if self._reported.get(hwnd) == window.pid:
                 continue  # already reported this exact window
             self._reported[hwnd] = window.pid
-            detections.append(
-                Detection(
-                    WINDOW_CAPTURE_EXCLUDED,
-                    {
-                        "process_name": self._process_name(window.pid),
-                        "pid": window.pid,
-                        "window_id": hwnd,
-                        "mode": _MODES.get(window.affinity, "unknown"),
-                    },
-                    urgent=True,
-                )
-            )
+            data = {
+                "process_name": self._process_name(window.pid),
+                "pid": window.pid,
+                "window_id": hwnd,
+                "mode": _MODES.get(window.affinity, "unknown"),
+            }
+            if self._first_poll:
+                # Hidden before monitoring began (the candidate started the tool first). Tell the server, so the
+                # reviewer reads "was already open" instead of "opened".
+                data["already_open"] = 1
+            detections.append(Detection(WINDOW_CAPTURE_EXCLUDED, data, urgent=True))
+        self._first_poll = False
         return detections
