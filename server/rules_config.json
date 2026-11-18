@@ -1,0 +1,16 @@
+{
+  "_comment": "Thresholds for the detection rules (see 'Detection rules for the demo' in the plan). They are starting values to tune during testing; restart the server after editing. allowed_apps is the list of apps that never raise a hidden-window or app-switch flag.",
+  "hidden_window_paste_chars": 300,
+  "hidden_window_paste_window_seconds": 60,
+  "large_paste_chars": 500,
+  "heartbeat_gap_seconds": 15,
+  "allowed_apps": [
+    "code.exe", "code - insiders.exe",
+    "chrome.exe", "msedge.exe", "firefox.exe", "brave.exe",
+    "zoom.exe", "teams.exe", "ms-teams.exe",
+    "explorer.exe",
+    "windowsterminal.exe", "cmd.exe", "powershell.exe", "pwsh.exe", "conhost.exe", "openconsole.exe",
+    "applicationframehost.exe", "searchhost.exe", "shellexperiencehost.exe",
+    "startmenuexperiencehost.exe", "textinputhost.exe", "lockapp.exe"
+  ]
+}

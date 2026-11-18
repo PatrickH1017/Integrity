@@ -1,0 +1,5 @@
+-r requirements.txt
+# Tests (httpx is what FastAPI's TestClient uses) and packaging.
+pytest>=7.4
+httpx>=0.26
+pyinstaller>=6.3

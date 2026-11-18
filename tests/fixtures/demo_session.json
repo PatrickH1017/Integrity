@@ -1,0 +1,135 @@
+{
+ "description": "Hidden overlay opens, then a 1,240-character paste 15 seconds later.",
+ "now": "2026-11-17T14:01:32.000Z",
+ "ended_at": "2026-11-17T14:01:31.000Z",
+ "events": [
+  {
+   "occurred_at": "2026-11-17T14:00:00.000Z",
+   "type": "session_started",
+   "data": {
+    "os_version": "Windows 10 (10.0.26200)",
+    "display_count": 1
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:10.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "Code.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:41.120Z",
+   "type": "window_capture_excluded",
+   "data": {
+    "process_name": "overlay.exe",
+    "pid": 4412,
+    "window_id": 1312,
+    "mode": "exclude_from_capture"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:56.200Z",
+   "type": "paste",
+   "data": {
+    "process_name": "Code.exe",
+    "chars": 1240
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  }
+ ]
+}

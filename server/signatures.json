@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "notes": "Known cheating tools. process_names are lower-case executable names. The names below are best guesses and must be confirmed against a real install of each tool before pilots (set verified to true once checked).",
+  "tools": [
+    {
+      "tool_name": "Cluely",
+      "category": "ai_overlay",
+      "process_names": ["cluely.exe"],
+      "verified": false
+    },
+    {
+      "tool_name": "Interview Coder",
+      "category": "ai_overlay",
+      "process_names": ["interview coder.exe", "interview-coder.exe", "interviewcoder.exe"],
+      "verified": false
+    }
+  ]
+}

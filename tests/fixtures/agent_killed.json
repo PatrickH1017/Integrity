@@ -1,0 +1,87 @@
+{
+ "description": "Heartbeats stop at 60 s and never resume; 25 s later it is still silent.",
+ "now": "2026-11-17T14:01:25.000Z",
+ "ended_at": null,
+ "events": [
+  {
+   "occurred_at": "2026-11-17T14:00:00.000Z",
+   "type": "session_started",
+   "data": {
+    "os_version": "Windows 10 (10.0.26200)",
+    "display_count": 1
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:30.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "Code.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  }
+ ]
+}

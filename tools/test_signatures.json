@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "notes": "Test-only signatures: lets you prove the known-app rule with a harmless app. Start the server with INTEGRITY_SIGNATURES=tools/test_signatures.json, then open Notepad during a session.",
+  "tools": [
+    {
+      "tool_name": "Notepad (test)",
+      "category": "test",
+      "process_names": ["notepad.exe"],
+      "verified": true
+    }
+  ]
+}

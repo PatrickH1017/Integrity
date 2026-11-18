@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sessions &middot; Integrity Agent{% endblock %}
+{% block page %}sessions{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>Sessions</h1>
+    <form id="new-session" class="inline-form" autocomplete="off">
+      <input id="new-label" maxlength="80" placeholder="Candidate or interview name (optional)" aria-label="Session name">
+      <button type="submit" class="btn primary">New session</button>
+    </form>
+  </div>
+
+  <p id="sessions-empty" class="empty" hidden>No sessions yet. Create one to get the command that starts the agent.</p>
+  <table id="sessions-table" class="table" hidden>
+    <thead>
+      <tr><th>Session</th><th>Status</th><th>Risk</th><th>Flags</th><th>Started</th><th>Last signal</th></tr>
+    </thead>
+    <tbody id="sessions-body"></tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Integrity Agent{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="{% block page %}{% endblock %}">
+  <header class="topbar">
+    <a class="brand" href="/sessions">Integrity Agent</a>
+    <span class="tag">demo prototype</span>
+    <span id="conn" class="conn" hidden>Connection lost, retrying&hellip;</span>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    Flags are signals for a human reviewer, not verdicts. Only metadata is collected:
+    app names, character counts and timestamps. Never screenshots, keystrokes, clipboard text, camera or microphone.
+  </footer>
+  {# The first view of the data travels inside the page; app.js then refreshes it every 2 seconds. #}
+  <script id="initial-data" type="application/json">{{ initial | tojson }}</script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

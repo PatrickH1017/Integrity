@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local demo database and recorded sessions
+*.db
+*.db-wal
+*.db-shm
+recordings/
+
+# PyInstaller output
+build/
+dist/
+*.spec

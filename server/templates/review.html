@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ session.label or "Session" }} &middot; Integrity Agent{% endblock %}
+{% block page %}review{% endblock %}
+{% block content %}
+  <a class="back" href="/sessions">&larr; All sessions</a>
+
+  <section id="summary" class="summary" data-session-id="{{ session.id }}"></section>
+
+  {% if commands %}
+  <section id="setup" class="card">
+    <h2>Start the agent</h2>
+    <p>On the candidate's laptop, run one of these. The agent prints exactly what it records, then starts monitoring.</p>
+    <p class="label">From source (project folder, virtual environment active)</p>
+    <pre><code>{{ commands.dev }}</code></pre>
+    <p class="label">Packaged app</p>
+    <pre><code>{{ commands.exe }}</code></pre>
+    <p class="muted">This box disappears once the agent connects.</p>
+  </section>
+  {% endif %}
+
+  <section>
+    <div class="section-head">
+      <h2>Flags</h2>
+      <label class="check"><input id="show-info" type="checkbox"> Show info notes <span id="info-count"></span></label>
+    </div>
+    <p id="flags-empty" class="empty" hidden></p>
+    <ol id="flags" class="timeline"></ol>
+  </section>
+
+  <section>
+    <details id="activity" class="card">
+      <summary>All activity</summary>
+      <label class="check"><input id="show-heartbeats" type="checkbox"> Show heartbeats</label>
+      <table class="table compact"><tbody id="events-body"></tbody></table>
+    </details>
+  </section>
+{% endblock %}

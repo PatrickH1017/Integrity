@@ -1,0 +1,1028 @@
+{
+ "description": "15 minutes of normal work in VS Code and a browser. Must produce no flags.",
+ "now": "2026-11-17T14:15:05.000Z",
+ "ended_at": "2026-11-17T14:15:02.000Z",
+ "events": [
+  {
+   "occurred_at": "2026-11-17T14:00:00.000Z",
+   "type": "session_started",
+   "data": {
+    "os_version": "Windows 10 (10.0.26200)",
+    "display_count": 1
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:20.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "Code.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:00:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:35.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "chrome.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:01:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:40.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "Code.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:02:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:20.000Z",
+   "type": "paste",
+   "data": {
+    "process_name": "Code.exe",
+    "chars": 38
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:03:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:04:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:10.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "chrome.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:30.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "Code.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:05:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:05.000Z",
+   "type": "paste",
+   "data": {
+    "process_name": "Code.exe",
+    "chars": 120
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:06:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:07:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:00.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "WindowsTerminal.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:20.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "Code.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:08:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:15.000Z",
+   "type": "paste",
+   "data": {
+    "process_name": "Code.exe",
+    "chars": 480
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:09:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:40.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "explorer.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:50.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "Code.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:10:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:11:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:12:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:00.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "chrome.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:13:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:05.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:05.000Z",
+   "type": "foreground_changed",
+   "data": {
+    "process_name": "Code.exe"
+   }
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:10.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:15.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:20.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:25.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:30.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:35.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:40.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:45.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:50.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:14:55.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:15:00.000Z",
+   "type": "heartbeat",
+   "data": {}
+  },
+  {
+   "occurred_at": "2026-11-17T14:15:00.000Z",
+   "type": "agent_stopped",
+   "data": {
+    "reason": "user_closed"
+   }
+  }
+ ]
+}
