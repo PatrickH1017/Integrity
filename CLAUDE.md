@@ -42,9 +42,9 @@ Candidate laptop: desktop agent (watches windows, apps, network, paste, focus) â
 
 ## Prototype status (added 2026-11-18)
 - All six build-order steps are implemented and tested; see `README.md` for how to run it, the file-by-file code tour, the success-criteria table, and "Decisions I made that you may want to change" (the founder has not reviewed those yet).
-- Dev environment: Python 3.10.5 (what `.venv/` uses) and 3.15.2 (plain `python` on PATH) are installed; the plan says 3.12. Tests and e2e pass on both; the packaged exe was only built on 3.10. Use the venv for the project; `python -m pytest` (84 tests) and `python tools/e2e_check.py` (real server + agent + overlay) are the checks to run after any change. Server runs with `python -m server`, agent with `python -m agent.main`.
+- Dev environment: Python 3.10.5 (what `.venv/` uses) and 3.15.2 (plain `python` on PATH) are installed; the plan says 3.12. Tests and e2e pass on both; the packaged exe was only built on 3.10. Use the venv for the project; `python -m pytest` (86 tests) and `python tools/e2e_check.py` (real server + agent + overlay) are the checks to run after any change. Server runs with `python -m server`, agent with `python -m agent.main`.
 - Still to do by hand: Zoom/Teams share check, a live 15-minute honest session, the fresh-restart timing, and confirming the Cluely / Interview Coder process names in `server/signatures.json`.
-- Git: `Integrity/` is its own repo (`git init` run by the founder on 2026-11-18), on branch `master`, no commits yet. The Windows home folder is also a git repo that contains this folder; always run git from inside `Integrity/`. Nothing is committed; commit only when the founder asks.
+- Git: `Integrity/` is its own repo (`git init` run by the founder on 2026-11-18), on branch `master`, with two commits (the prototype, then the already-open-hidden-window fix plus `DEMO_SCRIPT.md`). The Windows home folder is also a git repo that contains this folder; always run git from inside `Integrity/`. The founder makes the commits; commit only when asked.
 
 ## Living documents (owned by the founder on claude.ai)
 - Plan doc: https://claude.ai/artifact/PdvZQgdkDLii5kbLqoSmEZ

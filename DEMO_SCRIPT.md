@@ -1,6 +1,6 @@
 # Demo script: 3 minutes for a professor
 
-**The one sentence to land:** *"AI tools like Cluely can sit on top of a remote exam or interview and stay invisible to screen sharing. Integrity Agent detects them and gives the reviewer a plain-English explanation of what happened, without recording anything private."*
+**The one sentence to land:** *"AI tools can sit invisibly on top of a remote exam or interview, where screen sharing can't see them. Integrity Agent shows a reviewer, in plain English, what happened during the session, without recording anything private. Hidden overlays like Cluely are the first thing it catches."*
 
 **Be upfront about one thing:** the demo uses a *stand-in* window (`tools/test_overlay.py`), not the real Cluely. It hides itself from screen sharing with the same Windows feature the real tools use. That is why the dashboard says `python.exe`. Say this before the professor asks; it makes the rest more believable, not less.
 
