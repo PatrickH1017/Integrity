@@ -5,7 +5,7 @@ monitored session, plus a dashboard that shows a reviewer an explainable timelin
 
 **Guardrail:** sessions only, always consented, minimal data. The agent records app names, whether a window is hidden from
 screen capture, paste *lengths*, and timestamps. Never screenshots, keystrokes, clipboard text, camera or microphone.
-The full product plan is in [integrity-agent-plan.md](integrity-agent-plan.md); working agreements are in [CLAUDE.md](CLAUDE.md).
+The full product plan is in [integrity-agent-plan.md](integrity-agent-plan.md).
 
 ## Quick start (Windows, PowerShell)
 
@@ -25,7 +25,7 @@ pip install -r requirements-dev.txt
 | 4 | Overlay | `python tools/test_overlay.py` | A window that hides itself from screen capture |
 
 Then copy the sample answer in the overlay, press **Ctrl+V** in VS Code (or anywhere), and watch the dashboard:
-*"A window hidden from screen sharing opened, followed by a large paste"*. Click **End session** and the agent stops itself. Showing this to someone? Follow the timed script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+*"A window hidden from screen sharing opened, followed by a large paste"*. Click **End session** and the agent stops itself. There's a timed walkthrough in [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 
 Other things to try:
 
@@ -47,7 +47,7 @@ python tools/e2e_check.py --agent-exe dist\integrity-agent.exe   # same, against
 Package the agent as a single program: `powershell -File tools\build_agent.ps1` creates `dist\integrity-agent.exe` (about 7 MB).
 Run it exactly like the Python version: `integrity-agent.exe --server http://127.0.0.1:8000 --session ... --token ...`.
 
-### Success criteria before showing a professor
+### Testing status
 
 | Criterion | Status |
 |-----------|--------|
@@ -55,9 +55,9 @@ Run it exactly like the Python version: `integrity-agent.exe --server http://127
 | Hidden window plus paste appears as one flag with correct timing | Measured by `e2e_check` and by `tests/test_rules.py` |
 | Closing the agent mid-session produces a monitoring-stopped flag | Measured: flag 9 to 14 s after the kill (rule: 15 s of silence) |
 | Dashboard updates within 5 s without a manual refresh | Flag reaches the server in about 1 s, dashboard polls every 2 s; watched live in the browser. Not yet timed with a stopwatch |
-| Zero flags in a 15-minute honest session (VS Code and a browser) | Rule is tested on a recorded honest session (`tests/fixtures/honest_session.json`). **Do a live run yourself.** Apps outside the allowed list only add grey *info notes*, which never change the risk level |
-| Setup from a fresh restart under 2 minutes | **Not measured.** Needs a stopwatch run |
-| Overlay really invisible in a Zoom/Teams screen share | **Check by hand.** The agent proves the Windows setting is on; only a real share proves the *effect* |
+| Zero flags in a 15-minute honest session (VS Code and a browser) | Passes on a recorded honest session (`tests/fixtures/honest_session.json`), not yet tested in a live 15-minute session. Apps outside the allowed list only add grey *info notes*, which never change the risk level |
+| Setup from a fresh restart under 2 minutes | Not measured yet |
+| Overlay really invisible in a Zoom/Teams screen share | Not yet tested in a real share. The agent confirms the Windows setting is on |
 
 ## How it works
 
@@ -135,20 +135,10 @@ Risk: **High** if any High flag; **Medium** if 2+ Suspicious; **Low** if 1 Suspi
 | `tests/test_agent.py`, `tests/test_contract.py` | Detector logic with fake Windows data, sender retry/stop behaviour; agent and server agree on the event format |
 | `tests/make_fixtures.py`, `tests/fixtures/` | Generates and holds the recorded event files |
 
-## Decisions I made that you may want to change
-
-1. **Built on Python 3.10, not 3.12.** Only 3.10.5 was installed when it was written, so the code avoids 3.11+ features. It has since also passed all 84 tests and the end-to-end check on Python 3.15.2 (source agent). The packaged `.exe` has only been built and tested on 3.10. Nothing in the code needs 3.12 specifically.
-2. **The agent only reports processes that match the signatures** (`process_seen`), instead of every new process. The plan says the agent compares against the signatures; this also keeps the full process list off the wire. The server re-checks every event.
-3. **Per-session invite token** (`X-Invite-Token`), as in the plan's schema, so an agent can only write to its own session. There is no reviewer login yet; the server binds to 127.0.0.1 only.
-4. **One flag per hidden-window process**, not per window (an overlay that opens three windows is one flag). A big paste *long after* a hidden window opened is not folded in; it gets its own *Large paste* flag.
-5. **One allowed-apps list** for both hidden windows and app switches, as in the plan. A video-call app hiding its share toolbar is therefore allowed to hide windows (Zoom and Teams are on the list). Splitting it into two lists is easy if you want that.
-6. **Info notes are hidden by default** on the review page ("Show info notes" reveals them) so the flags that matter stay in view.
-7. **Urgent events (hidden window, paste, known app) are sent immediately** instead of waiting for the 2-second batch. Otherwise the "within 2 seconds" criterion could not be met.
-8. **Paste length counts Windows line breaks as two characters** (`\r\n`), so a pasted 1,265-character text reports 1,294.
-9. **The Cluely and Interview Coder process names in `signatures.json` are best guesses** and marked `"verified": false`. Confirm them against real installs before pilots.
-
 ## Known limits
 
 * Pastes through a right-click menu or a Paste button are not seen (only the keyboard shortcuts). Keyboard hooks can trip antivirus heuristics; the production agent needs code signing, and the packaged .exe has not been tested against Defender SmartScreen or third-party antivirus.
 * Not in the prototype (not in the demo scope): self-deleting after the session, exam question tracking (`answer_focus`), AI-traffic detection, accommodations, PDF export, retention jobs, reviewer login, Mac agent.
 * The agent is Windows-only; a Windows-less machine can still run the server and all rule tests.
+* The allowed-apps list matches apps by their `.exe` name, so a tool renamed to something on the list can get past the hidden-window check. A production version should check the publisher signature and install path.
+* The process names for Cluely and Interview Coder in `signatures.json` have not been verified against real installs yet.
