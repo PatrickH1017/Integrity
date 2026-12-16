@@ -6,9 +6,10 @@
 It starts the backend on a private port with a throw-away database, then:
   1. hidden window flagged within 2 s, N out of N times
   2. a visible (not hidden) window is NOT flagged
-  3. hidden window + paste arrive as ONE flag, with the paste timing in it
-  4. force-killing the agent produces a "Monitoring stopped" flag
-  5. the reviewer ending the session makes the agent shut itself down
+  3. an overlay renamed to chrome.exe is still flagged, as an app that isn't what it says it is
+  4. hidden window + paste arrive as ONE flag, with the paste timing in it
+  5. force-killing the agent produces a "Monitoring stopped" flag
+  6. the reviewer ending the session makes the agent shut itself down
 
 Not covered here (do these by hand, see the README): the overlay really is absent from a Zoom/Teams screen
 share, the dashboard visibly updates by itself, and a 15-minute honest session shows zero flags.
@@ -131,6 +132,21 @@ def check_visible_window_is_not_flagged() -> None:
         stop(agent)
 
 
+def check_renamed_overlay_is_flagged() -> None:
+    session, agent = new_live_session("e2e renamed")
+    try:
+        time.sleep(2)  # past the agent's first look, so the window counts as newly opened
+        overlay = start_overlay("--as", "chrome.exe", "--duration", "7")
+        overlay_visible_time(overlay)
+        flag = wait_until(lambda: next((f for f in flags_of(session["id"])["flags"]
+                                        if "calling itself chrome.exe" in f["title"]), None), 10)
+        overlay.wait(timeout=15)
+        record("an overlay renamed to chrome.exe is still flagged", bool(flag),
+               flag["title"] if flag else f"flags: {[f['title'] for f in flags_of(session['id'])['flags']] or 'none'}")
+    finally:
+        stop(agent)
+
+
 def check_hidden_window_plus_paste() -> None:
     session, agent = new_live_session("e2e paste")
     try:
@@ -196,6 +212,7 @@ def main() -> int:
         print(f"Server up on {BASE} (throw-away database in {workdir})\n", flush=True)
         check_hidden_window_latency(args.runs)
         check_visible_window_is_not_flagged()
+        check_renamed_overlay_is_flagged()
         check_hidden_window_plus_paste()
         check_killed_agent()
         check_session_end_stops_agent()

@@ -13,9 +13,10 @@ T0 = datetime(2026, 11, 17, 14, 0, 0, tzinfo=timezone.utc)
 
 ALLOWED = frozenset({
     "code.exe", "chrome.exe", "msedge.exe", "firefox.exe", "zoom.exe",
-    "explorer.exe", "windowsterminal.exe",
+    "explorer.exe", "windowsterminal.exe", "powershell.exe",
 })
-CONFIG = rules.RuleConfig(allowed_apps=ALLOWED)
+ALLOWED_TO_HIDE = frozenset({"zoom.exe", "ms-teams.exe"})
+CONFIG = rules.RuleConfig(allowed_apps=ALLOWED, allowed_to_hide=ALLOWED_TO_HIDE)
 SIGNATURES = [
     rules.Signature("Cluely", "ai_overlay", frozenset({"cluely.exe"})),
     rules.Signature("Notepad (test)", "test", frozenset({"notepad.exe"})),

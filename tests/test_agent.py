@@ -15,6 +15,7 @@ from agent.detectors.paste import VK_INSERT, VK_V, PasteShortcutTracker
 from agent.detectors.processes import KnownProcessDetector
 from agent.detectors.windows import HiddenWindowDetector
 from agent.events import Detection
+from agent.identity import AppVerifier
 from agent.sender import EventSender, HttpTransport, RecordingTransport, SendResult
 
 W = winapi.WindowSnapshot
@@ -30,8 +31,8 @@ class FakeDesktop:
         return list(self.windows)
 
 
-def make_detector(desktop):
-    return HiddenWindowDetector(list_windows=desktop, process_name=lambda pid: {10: "overlay.exe", 20: "Code.exe"}.get(pid, "unknown"))
+def make_detector(desktop, verify=lambda pid, name: None):
+    return HiddenWindowDetector(list_windows=desktop, process_name=lambda pid: {10: "overlay.exe", 20: "Code.exe"}.get(pid, "unknown"), verify=verify)
 
 
 def test_normal_windows_are_not_reported():
@@ -81,6 +82,47 @@ def test_recycled_window_handle_owned_by_another_process_is_a_new_report():
     detector.poll()
     desktop.windows = [W(2, 20, winapi.WDA_EXCLUDEFROMCAPTURE)]  # same handle number, different owner
     assert [d.data["process_name"] for d in detector.poll()] == ["Code.exe"]
+
+
+@pytest.mark.parametrize("answer, sent", [(True, 1), (False, 0)])
+def test_the_answer_to_is_this_app_genuine_is_sent_with_the_window(answer, sent):
+    detector = make_detector(FakeDesktop([W(2, 20, winapi.WDA_EXCLUDEFROMCAPTURE)]), verify=lambda pid, name: answer)
+    assert detector.poll()[0].data["verified"] == sent
+
+
+def test_nothing_is_said_about_apps_we_have_no_way_to_check():
+    detector = make_detector(FakeDesktop([W(2, 10, winapi.WDA_EXCLUDEFROMCAPTURE)]))
+    assert "verified" not in detector.poll()[0].data
+
+
+# --- Is the app genuine? --------------------------------------------------------------
+
+def verifier(signer, path=r"C:\somewhere\app.exe"):
+    return AppVerifier(exe_path=lambda pid: path, signer_of=lambda _path: signer)
+
+
+@pytest.mark.parametrize("name, signer, expected", [
+    ("chrome.exe", "Google LLC", True),
+    ("Chrome.EXE", "Google LLC", True),
+    ("chrome.exe", "Python Software Foundation", False),   # validly signed, but by the wrong company
+    ("chrome.exe", "Microsoft Corporation", False),
+    ("chrome.exe", None, False),                           # unsigned, tampered with, or the check failed
+    ("powershell.exe", "Microsoft Windows", True),
+    ("zoom.exe", "Zoom Communications, Inc.", True),
+    ("overlay.exe", "Google LLC", None),                   # not a name we know
+])
+def test_an_app_is_genuine_only_if_the_right_company_signed_it(name, signer, expected):
+    assert verifier(signer)(1234, name) is expected
+
+
+def test_an_app_whose_file_cannot_be_found_is_not_genuine():
+    assert verifier("Google LLC", path=None)(1234, "chrome.exe") is False
+
+
+def test_no_lookups_happen_for_names_we_do_not_know():
+    def fail(_):
+        raise AssertionError("should not have looked")
+    assert AppVerifier(exe_path=fail, signer_of=fail)(1234, "overlay.exe") is None
 
 
 # --- Known-process detector -----------------------------------------------------------

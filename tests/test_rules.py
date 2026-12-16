@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -23,8 +24,11 @@ def run(*specs, now=None, ended_at=None, config=CONFIG, steady=True):
     return rules.evaluate(make_events(*specs), config, SIGNATURES, ended_at=ended_at, now=now)
 
 
-def hidden(seconds=10, process="overlay.exe", pid=4412, window=1312):
-    return (seconds, "window_capture_excluded", {"process_name": process, "pid": pid, "window_id": window})
+def hidden(seconds=10, process="overlay.exe", pid=4412, window=1312, verified=None):
+    data = {"process_name": process, "pid": pid, "window_id": window}
+    if verified is not None:
+        data["verified"] = verified
+    return (seconds, "window_capture_excluded", data)
 
 
 def paste(seconds, chars, process="Code.exe"):
@@ -100,9 +104,46 @@ def test_paste_after_an_already_open_window_is_timed_from_monitoring_start():
     assert "1,294 characters were pasted into Code.exe 18 seconds after monitoring began" in flags[0].explanation
 
 
-def test_hidden_window_from_allowed_app_is_ignored_case_insensitively():
-    assert run(hidden(process="Zoom.exe")) == []
-    assert run(hidden(process="ZOOM.EXE")) == []
+def test_verified_video_call_app_may_hide_a_window_case_insensitively():
+    assert run(hidden(process="Zoom.exe", verified=1)) == []
+    assert run(hidden(process="ZOOM.EXE", verified=1)) == []
+
+
+def test_program_renamed_to_an_app_that_may_hide_windows_is_still_flagged():
+    flags = run(hidden(process="zoom.exe", verified=0))
+    assert types(flags) == ["hidden_window"]
+    assert flags[0].severity == "high"
+    assert flags[0].title == "An app calling itself zoom.exe opened a window hidden from screen sharing"
+    assert "may be a different program that was renamed" in flags[0].explanation
+
+
+def test_the_name_alone_is_not_enough():
+    assert types(run(hidden(process="zoom.exe"))) == ["hidden_window"]  # nobody verified it
+
+
+@pytest.mark.parametrize("process", ["powershell.exe", "chrome.exe", "Code.exe", "explorer.exe", "windowsterminal.exe"])
+def test_apps_you_may_switch_to_may_not_hide_windows_even_when_genuine(process):
+    flags = run(hidden(process=process, verified=1))
+    assert types(flags) == ["hidden_window"]
+    assert flags[0].title == "A window hidden from screen sharing opened"  # genuine, so not called an impostor
+
+
+def test_impostor_that_was_already_open_when_monitoring_began():
+    event = (1, "window_capture_excluded",
+             {"process_name": "chrome.exe", "pid": 7, "window_id": 9, "already_open": 1, "verified": 0})
+    flags = run(event)
+    assert flags[0].title == "An app calling itself chrome.exe had a window hidden from screen sharing when monitoring began"
+
+
+def test_impostor_window_followed_by_a_paste_is_still_one_flag():
+    flags = run(hidden(10, process="chrome.exe", verified=0), paste(20, 900))
+    assert types(flags) == ["hidden_window"]
+    assert flags[0].title == "An app calling itself chrome.exe opened a window hidden from screen sharing, followed by a large paste"
+
+
+def test_the_shipped_config_only_lets_video_call_apps_hide_windows():
+    shipped = rules.RuleConfig.load(Path(rules.__file__).with_name("rules_config.json"))
+    assert shipped.allowed_to_hide == {"zoom.exe", "teams.exe", "ms-teams.exe"}
 
 
 def test_several_windows_of_one_process_make_one_flag():

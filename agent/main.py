@@ -114,9 +114,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 2
 
     print(f"Integrity Agent {AGENT_VERSION}")
-    print("Monitoring is ON. It records app names, whether windows are hidden from screen capture,")
-    print("paste sizes (character counts only) and timestamps. It never records keystrokes, clipboard")
-    print("text, screen contents, camera or microphone. Press Ctrl+C to stop.\n", flush=True)
+    print("Monitoring is ON. It records app names, whether windows are hidden from screen capture")
+    print("(and whether the app hiding them is genuine), paste sizes (character counts only) and")
+    print("timestamps. It never records keystrokes, clipboard text, screen contents, camera or")
+    print("microphone. Press Ctrl+C to stop.\n", flush=True)
 
     sender.start()
     sender.emit(Detection(SESSION_STARTED, {

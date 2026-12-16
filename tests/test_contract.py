@@ -22,10 +22,13 @@ def test_everything_the_agent_sends_survives_the_servers_whitelist():
         Detection(agent_events.PASTE, {"process_name": "Code.exe", "chars": 1240}),
         Detection(agent_events.AGENT_STOPPED, {"reason": "user_closed"}),
         ForegroundTracker().observe("Code.exe"),
-        *HiddenWindowDetector(lambda: [winapi.WindowSnapshot(1, 2, winapi.WDA_EXCLUDEFROMCAPTURE)], lambda pid: "x.exe").poll(),
+        *HiddenWindowDetector(lambda: [winapi.WindowSnapshot(1, 2, winapi.WDA_EXCLUDEFROMCAPTURE)], lambda pid: "x.exe",
+                              lambda pid, name: None).poll(),
+        *HiddenWindowDetector(lambda: [winapi.WindowSnapshot(1, 2, winapi.WDA_EXCLUDEFROMCAPTURE)], lambda pid: "chrome.exe",
+                              lambda pid, name: False).poll(),
         *KnownProcessDetector({"cluely.exe"}, lambda: [(5, "Cluely.exe", 0.0)]).poll(),
     ]
-    assert len(samples) == 7
+    assert len(samples) == 8
     for detection in samples:
         assert detection.type in schemas.EVENT_TYPES
         kept = schemas.sanitize_data(detection.type, detection.data)

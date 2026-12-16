@@ -11,7 +11,8 @@ screen sharing opened"). The server stores both, and re-evaluates *all* events o
 a session whenever new ones arrive, so improving a rule later also fixes history.
 
 The rules (thresholds live in `rules_config.json`):
-  * hidden window ......... High        any capture-excluded window from an app not on the allowed list
+  * hidden window ......... High        any capture-excluded window, unless the app is on the `allowed_to_hide`
+                                        list AND the agent verified the program is signed by that app's maker
       + large paste ....... High        a paste of 300+ chars within 60 s after it is added to that same flag
   * known cheating app .... High        process matches the signatures list
   * large paste ........... Suspicious  500+ chars, not already explained by a hidden-window flag
@@ -88,7 +89,8 @@ class RuleConfig:
     hidden_window_paste_window_seconds: int = 60
     large_paste_chars: int = 500
     heartbeat_gap_seconds: int = 15
-    allowed_apps: FrozenSet[str] = frozenset()  # lower-case executable names
+    allowed_apps: FrozenSet[str] = frozenset()     # lower-case names: switching to these raises no note
+    allowed_to_hide: FrozenSet[str] = frozenset()  # lower-case names: these may hide windows, if verified
 
     @classmethod
     def from_dict(cls, raw: Dict[str, Any]) -> "RuleConfig":
@@ -100,6 +102,7 @@ class RuleConfig:
             large_paste_chars=int(raw.get("large_paste_chars", defaults.large_paste_chars)),
             heartbeat_gap_seconds=int(raw.get("heartbeat_gap_seconds", defaults.heartbeat_gap_seconds)),
             allowed_apps=frozenset(str(a).lower() for a in raw.get("allowed_apps", [])),
+            allowed_to_hide=frozenset(str(a).lower() for a in raw.get("allowed_to_hide", [])),
         )
 
     @classmethod
@@ -139,6 +142,14 @@ def _int(value: Any) -> int:
 
 def _allowed(process_name: str, config: RuleConfig) -> bool:
     return process_name.lower() in config.allowed_apps
+
+
+def _may_hide(event: Event, config: RuleConfig) -> bool:
+    """Both have to be true: the app is one that may hide windows, and it really is that app.
+
+    A name alone proves nothing (anyone can rename a file to zoom.exe), so a missing `verified` means no.
+    """
+    return _proc(event).lower() in config.allowed_to_hide and event.data.get("verified") == 1
 
 
 def _plural(count: int, word: str) -> str:
@@ -182,9 +193,9 @@ def _hidden_window_flags(events: List[Event], config: RuleConfig) -> Tuple[List[
     for event in events:
         if event.type != "window_capture_excluded":
             continue
-        name = _proc(event)
-        if _allowed(name, config):
+        if _may_hide(event, config):
             continue
+        name = _proc(event)
         key = (name.lower(), event.data.get("pid"))
         group = groups.setdefault(key, _HiddenGroup(name, event.data.get("pid"), []))
         group.windows.append(event)
@@ -215,15 +226,24 @@ def _hidden_window_flags(events: List[Event], config: RuleConfig) -> Tuple[List[
         already_open = _int(first.data.get("already_open")) == 1
         hidden_from = ("hidden from screen sharing and screen recording, so an interviewer or a recording "
                        "cannot see it.")
-        advice = ("Invisible AI assistants such as Cluely and Interview Coder work this way. A few legitimate "
-                  "apps (password managers, for example) do too, so check whether this app was expected.")
+        # `verified` is 0 when the program has a well-known name but isn't signed by that app's maker.
+        impostor = first.data.get("verified") == 0
+        if impostor:
+            advice = (f"The program is named {group.process_name}, but it could not be confirmed as signed by the "
+                      "company that makes that app, so it may be a different program that was renamed.")
+        else:
+            advice = ("Invisible AI assistants such as Cluely and Interview Coder work this way. A few legitimate "
+                      "apps (password managers, for example) do too, so check whether this app was expected.")
         if already_open:
-            title = "A window hidden from screen sharing was already open when monitoring began"
+            title = (f"An app calling itself {group.process_name} had a window hidden from screen sharing when "
+                     "monitoring began" if impostor
+                     else "A window hidden from screen sharing was already open when monitoring began")
             text = (f"{group.process_name} (process {group.pid}) already had a window open when monitoring "
                     f"began that is {hidden_from} {advice}")
             when = _after_start
         else:
-            title = "A window hidden from screen sharing opened"
+            title = (f"An app calling itself {group.process_name} opened a window hidden from screen sharing" if impostor
+                     else "A window hidden from screen sharing opened")
             text = f"{group.process_name} (process {group.pid}) opened a window that is {hidden_from} {advice}"
             when = _after
         if distinct_windows > 1:
@@ -409,7 +429,8 @@ def describe_event(event_type: str, data: Dict[str, Any]) -> str:
     if event_type == "process_seen":
         return f"Watch-list process running: {proc}"
     if event_type == "window_capture_excluded":
-        return f"Window hidden from screen capture: {proc} (window {data.get('window_id')})"
+        note = ", app could not be verified" if data.get("verified") == 0 else ""
+        return f"Window hidden from screen capture: {proc} (window {data.get('window_id')}{note})"
     if event_type == "foreground_changed":
         return f"Switched to {proc}"
     if event_type == "paste":

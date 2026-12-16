@@ -12,6 +12,9 @@ Check it for real: share your screen and confirm this window is not in the share
 Usage:
     python tools/test_overlay.py              # hidden from capture (the demo)
     python tools/test_overlay.py --visible    # control: a normal window, must NOT be flagged
+    python tools/test_overlay.py --as chrome.exe
+                                              # the same overlay, renamed to pass as Chrome:
+                                              # it must still be flagged
     python tools/test_overlay.py --auto-paste 3 --duration 8
                                               # automated runs: after 3 s copy the answer and
                                               # press Ctrl+V into the overlay's own text box
@@ -20,9 +23,14 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 from ctypes import wintypes
+from pathlib import Path
 
 WDA_NONE = 0x00
 WDA_EXCLUDEFROMCAPTURE = 0x11
@@ -93,9 +101,38 @@ def press_ctrl_v() -> None:
     user32.keybd_event(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0)
 
 
+def run_renamed(name: str, args: argparse.Namespace) -> int:
+    """Do what a cheater would: copy the program that draws the overlay, give the copy an innocent name, run that.
+
+    Here the program is Python itself. The copy lives in a temporary folder and is deleted afterwards.
+    """
+    if Path(name).name != name or not name.lower().endswith(".exe"):
+        print("--as takes a file name, for example: --as chrome.exe", file=sys.stderr)
+        return 2
+    python_home = Path(sys.base_prefix)  # the real Python install, even when we are running from a venv
+    folder = Path(tempfile.mkdtemp(prefix="integrity-renamed-"))
+    try:
+        program = folder / name
+        shutil.copy2(python_home / "python.exe", program)
+        for dll in python_home.glob("*.dll"):  # Python needs its DLLs next to it
+            shutil.copy2(dll, folder / dll.name)
+        command = [str(program), str(Path(__file__).resolve())]
+        if args.visible:
+            command.append("--visible")
+        if args.auto_paste is not None:
+            command += ["--auto-paste", str(args.auto_paste)]
+        if args.duration is not None:
+            command += ["--duration", str(args.duration)]
+        return subprocess.call(command, env={**os.environ, "PYTHONHOME": str(python_home)})
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Test overlay window that hides itself from screen capture")
     parser.add_argument("--visible", action="store_true", help="do NOT hide from capture (control case)")
+    parser.add_argument("--as", dest="disguise", metavar="NAME",
+                        help="run the overlay under another program name, for example --as chrome.exe")
     parser.add_argument("--auto-paste", type=float, metavar="SECONDS",
                         help="after SECONDS, copy the answer and press Ctrl+V into the paste box")
     parser.add_argument("--duration", type=float, metavar="SECONDS", help="close automatically after SECONDS")
@@ -104,6 +141,9 @@ def main() -> int:
     if sys.platform != "win32":
         print("The test overlay only works on Windows.", file=sys.stderr)
         return 2
+
+    if args.disguise:
+        return run_renamed(args.disguise, args)
 
     import tkinter as tk
 

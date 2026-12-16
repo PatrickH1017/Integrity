@@ -4,7 +4,7 @@ A lightweight Windows agent that detects AI cheating tools (invisible overlays l
 monitored session, plus a dashboard that shows a reviewer an explainable timeline of flags. Everything runs on one laptop.
 
 **Guardrail:** sessions only, always consented, minimal data. The agent records app names, whether a window is hidden from
-screen capture, paste *lengths*, and timestamps. Never screenshots, keystrokes, clipboard text, camera or microphone.
+screen capture (and whether the app hiding it is genuine), paste *lengths*, and timestamps. Never screenshots, keystrokes, clipboard text, camera or microphone.
 The full product plan is in [integrity-agent-plan.md](integrity-agent-plan.md).
 
 ## Quick start (Windows, PowerShell)
@@ -33,13 +33,14 @@ Other things to try:
 |-----|-----|----------|
 | See what the agent sees, no server | `python -m agent.main --dry-run` | Events printed as they happen |
 | Known-app rule with a harmless app | `$env:INTEGRITY_SIGNATURES="tools/test_signatures.json"; python -m server`, then open Notepad | "Known cheating app running: Notepad (test)" |
+| Renaming the overlay | `python tools/test_overlay.py --as chrome.exe` | "An app calling itself chrome.exe opened a window hidden from screen sharing" |
 | Tamper flag | Close the agent window mid-session (or kill it) | "Monitoring stopped" about 15 s later |
 | Record a real session for a test | add `--record recordings/my-session.jsonl` to the agent command | Becomes a fixture (see `tests/helpers.py`) |
 
 ## Tests
 
 ```powershell
-python -m pytest                                  # 84 tests, seconds; no Windows needed for the rules
+python -m pytest                                  # 109 tests, seconds; no Windows needed for the rules
 python tools/e2e_check.py                         # real server + agent + overlay, about 2 minutes
 python tools/e2e_check.py --agent-exe dist\integrity-agent.exe   # same, against the packaged agent
 ```
@@ -52,6 +53,7 @@ Run it exactly like the Python version: `integrity-agent.exe --server http://127
 | Criterion | Status |
 |-----------|--------|
 | Hidden test window flagged within 2 s, 10 out of 10 | Measured by `e2e_check`: 0.08 to 1.2 s, 10/10 (source and .exe) |
+| An overlay renamed to `chrome.exe` is still flagged | Measured by `e2e_check` |
 | Hidden window plus paste appears as one flag with correct timing | Measured by `e2e_check` and by `tests/test_rules.py` |
 | Closing the agent mid-session produces a monitoring-stopped flag | Measured: flag 9 to 14 s after the kill (rule: 15 s of silence) |
 | Dashboard updates within 5 s without a manual refresh | Flag reaches the server in about 1 s, dashboard polls every 2 s; watched live in the browser. Not yet timed with a stopwatch |
@@ -87,7 +89,8 @@ Detection rules (thresholds are in `server/rules_config.json`, restart the serve
 
 | Flag | Trigger | Severity |
 |------|---------|----------|
-| A window hidden from screen sharing opened | Capture-excluded window from an app not on the allowed list | High |
+| A window hidden from screen sharing opened | Any capture-excluded window, except from Zoom or Teams when the program is signed by its real maker | High |
+| An app calling itself ... opened a window hidden from screen sharing | Same, from a program with a well-known name (like `chrome.exe`) that isn't signed by that app's maker | High |
 | ...followed by a large paste | Paste of 300+ chars within 60 s after it (added to that same flag) | High |
 | Known cheating app running | Process matches `server/signatures.json` | High |
 | Large paste | 500+ chars, not already part of a hidden-window flag | Suspicious |
@@ -104,6 +107,7 @@ Risk: **High** if any High flag; **Medium** if 2+ Suspicious; **Low** if 1 Suspi
 |------|--------------|---------------|
 | `winapi.py` | Every Windows call (window list, display affinity, hooks, clipboard length) with typed `ctypes` declarations | The one file a security reviewer needs to read. Detectors hold decisions; this holds the questions asked of Windows |
 | `detectors/windows.py` | Once a second: lists visible windows, reports any whose display affinity is not normal, once per window | The core wedge: invisible overlays hide with `SetWindowDisplayAffinity`, and Windows lets anyone read it back |
+| `identity.py` | When an app with a well-known name hides a window, asks Windows who signed the program and compares it to who should have | A file name proves nothing. Only the yes/no answer leaves the laptop, never the file's path |
 | `detectors/processes.py` | Every 2 s: compares running processes to the signatures; reports only matches | Privacy: the full process list never leaves the laptop |
 | `detectors/focus.py` | Windows event hook for "foreground window changed"; reports app changes | Context for the timeline; cheap and exact |
 | `detectors/paste.py` | Keyboard hook recognises Ctrl+V / Shift+Insert; a worker asks Windows for the clipboard *length* | Paste size is the signal; the text is never copied into Python |
@@ -120,14 +124,14 @@ Risk: **High** if any High flag; **Medium** if 2+ Suspicious; **Low** if 1 Suspi
 | `db.py` | SQLite tables `sessions`, `events`, `flags`; placeholders-only queries; flag sync | Same SQL ideas as the production Postgres schema |
 | `service.py` | Ties DB and rules together: create, ingest, end, refresh flags, build views | Keeps `app.py` thin and the behaviour testable |
 | `app.py`, `__main__.py` | FastAPI routes, security headers, background watcher, `python -m server` | Watcher notices a silent agent even if nobody has the dashboard open |
-| `signatures.json`, `rules_config.json` | Known tools; thresholds and the allowed-apps list | Tunable without code changes |
+| `signatures.json`, `rules_config.json` | Known tools; thresholds, the apps you may switch to, and the much shorter list of apps that may hide windows | Tunable without code changes |
 | `templates/`, `static/` | Dashboard pages (Jinja2), stylesheet, ~190 lines of JavaScript that polls and redraws | No front-end framework. Agent-supplied text is only ever shown as plain text |
 
 **Tools and tests**
 
 | File | What it does |
 |------|--------------|
-| `tools/test_overlay.py` | The invisible test window with a copyable sample answer; `--visible` is the control case |
+| `tools/test_overlay.py` | The invisible test window with a copyable sample answer; `--visible` is the control case, `--as chrome.exe` runs it renamed |
 | `tools/e2e_check.py` | Automated check of the success criteria with the real server, agent and overlay |
 | `tools/build_agent.ps1`, `tools/test_signatures.json` | Package the agent; signatures file that lets Notepad stand in for a cheating app |
 | `tests/test_rules.py` | Rules against recorded sessions (including the honest one) and edge cases |
@@ -140,5 +144,5 @@ Risk: **High** if any High flag; **Medium** if 2+ Suspicious; **Low** if 1 Suspi
 * Pastes through a right-click menu or a Paste button are not seen (only the keyboard shortcuts). Keyboard hooks can trip antivirus heuristics; the production agent needs code signing, and the packaged .exe has not been tested against Defender SmartScreen or third-party antivirus.
 * Not in the prototype (not in the demo scope): self-deleting after the session, exam question tracking (`answer_focus`), AI-traffic detection, accommodations, PDF export, retention jobs, reviewer login, Mac agent.
 * The agent is Windows-only; a Windows-less machine can still run the server and all rule tests.
-* The allowed-apps list matches apps by their `.exe` name, so a tool renamed to something on the list can get past the hidden-window check. A production version should check the publisher signature and install path.
+* The signature check proves who signed the program file. It would not catch a tool that draws its window from inside a genuine Zoom or Teams, for example by injecting code into it.
 * The process names for Cluely and Interview Coder in `signatures.json` have not been verified against real installs yet.

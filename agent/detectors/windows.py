@@ -7,15 +7,17 @@ recordings. Windows lets *any* process read that setting back with
 `GetWindowDisplayAffinity`, so once a second we list the visible windows and
 report each one whose setting is not "normal".
 
-What we report: process name, process id, window handle. Never the window title
-or contents (titles can contain private document names).
+What we report: process name, process id, window handle, and for apps with a
+well-known name whether the program is genuine (see `agent/identity.py`). Never
+the window title or contents (titles can contain private document names).
 """
 from __future__ import annotations
 
-from typing import Callable, Dict, Iterable, List
+from typing import Callable, Dict, Iterable, List, Optional
 
 from agent import winapi
 from agent.events import WINDOW_CAPTURE_EXCLUDED, Detection
+from agent.identity import AppVerifier
 
 _MODES = {
     winapi.WDA_EXCLUDEFROMCAPTURE: "exclude_from_capture",  # invisible in captures
@@ -28,10 +30,12 @@ class HiddenWindowDetector:
         self,
         list_windows: Callable[[], Iterable[winapi.WindowSnapshot]] = winapi.list_windows,
         process_name: Callable[[int], str] = winapi.process_name,
+        verify: Callable[[int, str], Optional[bool]] = AppVerifier(),
     ):
-        # Both providers are parameters so tests can feed fake windows without Windows.
+        # All three providers are parameters so tests can feed fake windows without Windows.
         self._list_windows = list_windows
         self._process_name = process_name
+        self._verify = verify
         self._reported: Dict[int, int] = {}  # hwnd -> pid of windows already reported
         self._first_poll = True
 
@@ -48,12 +52,16 @@ class HiddenWindowDetector:
             if self._reported.get(hwnd) == window.pid:
                 continue  # already reported this exact window
             self._reported[hwnd] = window.pid
+            name = self._process_name(window.pid)
             data = {
-                "process_name": self._process_name(window.pid),
+                "process_name": name,
                 "pid": window.pid,
                 "window_id": hwnd,
                 "mode": _MODES.get(window.affinity, "unknown"),
             }
+            verified = self._verify(window.pid, name)
+            if verified is not None:
+                data["verified"] = int(verified)
             if self._first_poll:
                 # Hidden before monitoring began (the candidate started the tool first). Tell the server, so the
                 # reviewer reads "was already open" instead of "opened".
